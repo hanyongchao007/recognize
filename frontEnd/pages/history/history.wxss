@@ -1,0 +1,337 @@
+/* pages/history/history.wxss */
+
+/* ==================== 页面容器 ==================== */
+.page-container {
+  min-height: 100vh;
+  background-color: var(--background-cream);
+  padding-bottom: 120rpx;
+}
+
+/* ==================== 搜索栏 ==================== */
+.search-section {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: var(--spacing-md);
+  background-color: var(--background-cream);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-radius: 50rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-icon {
+  font-size: 36rpx;
+  margin-right: 16rpx;
+  color: var(--text-light);
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  height: 48rpx;
+  color: var(--text-dark);
+}
+
+.clear-icon {
+  font-size: 36rpx;
+  color: var(--text-light);
+  margin-left: 12rpx;
+}
+
+.clear-cache-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 20rpx;
+  padding: 16rpx 32rpx;
+  background: linear-gradient(135deg, #ff6b6b, #ff4d4f);
+  border-radius: 50rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 77, 79, 0.3);
+  transition: all 0.3s ease;
+}
+
+.clear-cache-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(255, 77, 79, 0.4);
+}
+
+.clear-cache-icon {
+  font-size: 28rpx;
+}
+
+.clear-cache-text {
+  font-size: 26rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* ==================== 时间轴容器 ==================== */
+.timeline-container {
+  height: calc(100vh - 160rpx);
+  padding: var(--spacing-md);
+}
+
+/* ==================== 时间轴分组 ==================== */
+.timeline-group {
+  margin-bottom: 60rpx;
+}
+
+/* 日期标题 */
+.timeline-date {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.date-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  margin-right: 20rpx;
+  box-shadow: 0 0 0 6rpx rgba(126, 168, 152, 0.2);
+}
+
+.date-text {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.date-line {
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(90deg, var(--primary-green), transparent);
+  margin-left: 20rpx;
+}
+
+/* ==================== 时间线卡片 ==================== */
+.timeline-cards {
+  padding-left: 26rpx;
+}
+
+.timeline-card {
+  display: flex;
+  margin-bottom: var(--spacing-lg);
+  position: relative;
+}
+
+/* 时间点 */
+.time-point {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 30rpx;
+}
+
+.time-line {
+  position: absolute;
+  top: 16rpx;
+  bottom: -40rpx;
+  width: 2rpx;
+  background-color: rgba(126, 168, 152, 0.2);
+}
+
+.time-line.last {
+  background-color: transparent;
+}
+
+.time-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background-color: var(--primary-green);
+  box-shadow: 0 0 0 4rpx rgba(126, 168, 152, 0.2);
+}
+
+/* 卡片内容 */
+.card-content {
+  flex: 1;
+  display: flex;
+  background-color: var(--background-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.card-content:active {
+  transform: translateX(8rpx);
+  box-shadow: var(--shadow-md);
+}
+
+.card-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+}
+
+.flower-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.flower-family {
+  font-size: 24rpx;
+  color: var(--text-gray);
+  margin-bottom: 12rpx;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.meta-time {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+.confidence-badge {
+  padding: 4rpx 12rpx;
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-light));
+  border-radius: 12rpx;
+}
+
+.confidence-text {
+  font-size: 22rpx;
+  color: var(--text-white);
+  font-weight: 500;
+}
+
+.card-location {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-top: 8rpx;
+}
+
+.location-icon {
+  font-size: 24rpx;
+}
+
+.location-text {
+  font-size: 22rpx;
+  color: var(--text-light);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==================== 加载状态 ==================== */
+.loading-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid rgba(126, 168, 152, 0.2);
+  border-top-color: var(--primary-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 26rpx;
+  color: var(--text-gray);
+}
+
+.no-more {
+  text-align: center;
+  padding: 40rpx;
+}
+
+.no-more-text {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 40rpx;
+}
+
+.empty-icon {
+  font-size: 160rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.6;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: var(--text-gray);
+  margin-bottom: 16rpx;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--text-light);
+}
+
+/* ==================== 浮动统计 ==================== */
+.stats-float {
+  position: fixed;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  padding: 16rpx 32rpx;
+  border-radius: 50rpx;
+  box-shadow: var(--shadow-md);
+  z-index: 90;
+}
+
+.stats-icon {
+  font-size: 32rpx;
+}
+
+.stats-text {
+  font-size: 26rpx;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+

@@ -1,0 +1,73 @@
+<!--pages/result/result.wxml-->
+<!-- 底部弹窗式结果展示 -->
+<result-popup
+  visible="{{showPopup}}"
+  flowerInfo="{{flowerInfo}}"
+  alreadySaved="{{alreadySaved}}"
+  bind:close="onPopupClose"
+  bind:save="onPopupSave"
+/>
+
+<!-- 旧版完整页面展示(保留作为降级方案) -->
+<view class="container" wx:if="{{!showPopup && flowerInfo}}">
+  <!-- 花卉图片 -->
+  <view class="flower-image">
+    <image
+      class="image"
+      mode="aspectFit"
+      src="{{flowerInfo.imagePath || flowerInfo.image_url || (flowerInfo.flower_info && flowerInfo.flower_info.image_url) || 'https://via.placeholder.com/600x600/7ea898/ffffff?text=Flower'}}"
+      binderror="onImageError"
+      bindload="onImageLoad"
+    />
+  </view>
+
+  <!-- 花卉信息 -->
+  <view class="flower-info">
+    <!-- 名称 -->
+    <view class="info-section">
+      <text class="info-label">花卉名称</text>
+      <text class="info-value name text-serif">{{flowerInfo.flower_info.chinese_name || flowerInfo.name || '未知'}}</text>
+    </view>
+
+    <!-- 科属 -->
+    <view class="info-section" wx:if="{{flowerInfo.flower_info.family || flowerInfo.flower_info.genus}}">
+      <text class="info-label">科属</text>
+      <text class="info-value">{{flowerInfo.flower_info.family}} · {{flowerInfo.flower_info.genus}}</text>
+    </view>
+
+    <!-- 置信度 -->
+    <view class="info-section">
+      <text class="info-label">置信度</text>
+      <text class="info-value confidence">{{confidenceFormatted}}</text>
+      <view class="confidence-bar">
+        <view class="confidence-fill" style="width: {{confidencePercent}}%"></view>
+      </view>
+    </view>
+
+    <!-- 习性描述 -->
+    <view class="info-section description">
+      <text class="info-label">习性</text>
+      <text class="info-value text">{{flowerInfo.flower_info.habits || '暂无信息'}}</text>
+    </view>
+
+    <!-- 详细描述 -->
+    <view class="info-section description" wx:if="{{!showDetails}}">
+      <text class="info-value link" bindtap="toggleDetails">展开详情 ▼</text>
+    </view>
+
+    <view class="info-section description expanded" wx:if="{{showDetails && flowerInfo.flower_info.description}}">
+      <text class="info-label">详细描述</text>
+      <text class="info-value text long">{{flowerInfo.flower_info.description}}</text>
+      <text class="info-value link" bindtap="toggleDetails">收起 ▲</text>
+    </view>
+  </view>
+
+  <!-- 收入图鉴按钮 - 仅在未保存时显示 -->
+  <view class="action-buttons" wx:if="{{!alreadySaved}}">
+    <button class="action-button save-action" bindtap="saveToHistory">
+      <text class="button-icon">💾</text>
+      <text class="button-text">收入图鉴</text>
+    </button>
+  </view>
+</view>
+

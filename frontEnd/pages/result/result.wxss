@@ -1,0 +1,197 @@
+/* pages/result/result.wxss */
+
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 40rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 加载容器 */
+.loading-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(46, 125, 50, 0.3);
+  border-top-color: #2E7D32;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-top: 40rpx;
+  font-size: 32rpx;
+  color: #2E7D32;
+}
+
+/* 结果容器 */
+.result-container {
+  padding: 40rpx;
+}
+
+/* 花卉图片 */
+.flower-image {
+  width: 600rpx;
+  height: 600rpx;
+  background-color: #fff;
+  border-radius: 20rpx;
+  overflow: hidden;
+  margin: 20rpx auto 30rpx;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.15);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 花卉信息 */
+.flower-info {
+  background-color: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-section {
+  margin-bottom: 30rpx;
+}
+
+.info-section:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  display: block;
+  font-size: 26rpx;
+  color: #999;
+  margin-bottom: 10rpx;
+}
+
+.info-value {
+  font-size: 32rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.info-value.name {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2E7D32;
+  margin-bottom: 20rpx;
+}
+
+.info-value.confidence {
+  font-weight: 500;
+  color: #2E7D32;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.confidence-bar {
+  flex: 1;
+  height: 20rpx;
+  background-color: #f0f0f0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.confidence-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2E7D32, #4CAF50);
+  transition: width 0.5s ease;
+}
+
+.info-section.description {
+  background-color: #f9f9f9;
+  padding: 30rpx;
+  border-radius: 15rpx;
+}
+
+.info-section.description.expanded {
+  padding: 30rpx;
+}
+
+.info-value.text {
+  color: #666;
+  line-height: 1.8;
+}
+
+.info-value.text.long {
+  color: #333;
+  line-height: 1.8;
+}
+
+.info-value.link {
+  color: #2E7D32;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.action-button {
+  flex: 1;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border: 2rpx solid #2E7D32;
+  border-radius: 15rpx;
+  font-size: 28rpx;
+  color: #2E7D32;
+}
+
+.action-button::after {
+  border: none;
+}
+
+.action-button:active {
+  background-color: #f0f0f0;
+  transform: scale(0.98);
+}
+
+.button-icon {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+.button-text {
+  font-weight: 500;
+}
+
+/* 收入图鉴按钮特殊样式 */
+.action-button.save-action {
+  background: linear-gradient(135deg, #7ea898 0%, #5c9485 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 4rpx 12rpx rgba(126, 168, 152, 0.3);
+}
+
+.action-button.save-action:active {
+  transform: scale(0.98);
+}

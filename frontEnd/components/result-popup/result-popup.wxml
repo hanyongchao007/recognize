@@ -1,0 +1,112 @@
+<!--components/result-popup/result-popup.wxml-->
+<view class="popup-mask" wx:if="{{visible}}" bindtap="handleClose">
+  <view class="popup-container" catchtap="stopPropagation" animation="{{animationData}}">
+    <!-- 顶部把手 -->
+    <view class="popup-handle">
+      <view class="handle-bar"></view>
+    </view>
+
+    <!-- 滚动内容区 -->
+    <scroll-view class="popup-content" scroll-y bindscrolltolower="loadMore">
+      <!-- 花卉图片 -->
+      <view class="flower-image-section">
+        <image
+          class="flower-image"
+          mode="aspectFill"
+          src="{{flowerInfo.imagePath || flowerInfo.flower_info.image_url}}"
+        />
+      </view>
+
+      <!-- 花卉信息卡片 -->
+      <view class="info-card">
+        <!-- 顶部标签 -->
+        <view class="card-header">
+          <view class="confidence-badge">
+            <text class="badge-value">{{confidencePercent}}%</text>
+            <text class="badge-label">匹配</text>
+          </view>
+          <view class="method-badge {{flowerInfo.isOffline ? 'offline' : 'online'}}">
+            <text class="badge-icon">{{flowerInfo.isOffline ? '📴' : '🟢'}}</text>
+            <text class="badge-text">{{flowerInfo.isOffline ? '离线识别' : '在线识别'}}</text>
+          </view>
+        </view>
+
+        <!-- 花卉名称 -->
+        <view class="flower-name-section">
+          <text class="flower-name text-serif">{{flowerInfo.flower_info.chinese_name || flowerInfo.name || '未知花卉'}}</text>
+          <text class="flower-latin" wx:if="{{flowerInfo.flower_info.scientific_name}}">{{flowerInfo.flower_info.scientific_name}}</text>
+        </view>
+
+        <!-- 科属标签 -->
+        <view class="family-tags" wx:if="{{flowerInfo.flower_info.family || flowerInfo.flower_info.family_en || flowerInfo.flower_info.genus || flowerInfo.flower_info.genus_en}}">
+          <view class="tag tag-success" wx:if="{{flowerInfo.flower_info.family}}">
+            <text class="tag-text">{{flowerInfo.flower_info.family}}</text>
+          </view>
+          <view class="tag tag-success" wx:if="{{flowerInfo.flower_info.family_en}}">
+            <text class="tag-text">{{flowerInfo.flower_info.family_en}}</text>
+          </view>
+          <view class="tag tag-info" wx:if="{{flowerInfo.flower_info.genus}}">
+            <text class="tag-text">{{flowerInfo.flower_info.genus}}</text>
+          </view>
+          <view class="tag tag-info" wx:if="{{flowerInfo.flower_info.genus_en}}">
+            <text class="tag-text">{{flowerInfo.flower_info.genus_en}}</text>
+          </view>
+        </view>
+
+        <!-- 置信度进度条 -->
+        <view class="confidence-section">
+          <view class="confidence-bar-bg">
+            <view class="confidence-bar-fill" style="width: {{confidencePercent}}%"></view>
+          </view>
+          <text class="confidence-text">识别置信度: {{confidencePercent}}%</text>
+        </view>
+
+        <!-- 习性描述 -->
+        <view class="habits-section" wx:if="{{flowerInfo.flower_info.habits}}">
+          <view class="section-header">
+            <text class="section-icon">🌱</text>
+            <text class="section-title">生长习性</text>
+          </view>
+          <text class="habits-text">{{flowerInfo.flower_info.habits}}</text>
+        </view>
+
+        <!-- 详细描述 -->
+        <view class="description-section" wx:if="{{flowerInfo.flower_info.description}}">
+          <view class="section-header" bindtap="toggleDetails">
+            <text class="section-icon">📖</text>
+            <text class="section-title">详细描述</text>
+            <text class="section-arrow">{{showDetails ? '▲' : '▼'}}</text>
+          </view>
+          <view class="description-content {{showDetails ? 'expanded' : ''}}">
+            <text class="description-text">{{flowerInfo.flower_info.description}}</text>
+          </view>
+        </view>
+
+        <!-- 位置信息 -->
+        <view class="location-section" wx:if="{{flowerInfo.location}}">
+          <view class="section-header">
+            <text class="section-icon">📍</text>
+            <text class="section-title">识别位置</text>
+          </view>
+          <text class="location-text">{{locationText}}</text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部操作按钮 -->
+    <view class="popup-actions glass">
+      <button class="action-btn secondary" bindtap="handleClose">
+        <text class="btn-icon">✕</text>
+        <text class="btn-text">关闭</text>
+      </button>
+      <button class="action-btn primary" wx:if="{{!saved}}" bindtap="handleSave">
+        <text class="btn-icon">💾</text>
+        <text class="btn-text">收入图鉴</text>
+      </button>
+      <button class="action-btn primary disabled" wx:if="{{saved}}">
+        <text class="btn-icon">✓</text>
+        <text class="btn-text">已保存</text>
+      </button>
+    </view>
+  </view>
+</view>

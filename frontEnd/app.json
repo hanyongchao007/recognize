@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/map/map"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#7ea898",
+    "navigationBarTitleText": "花间集",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7ea898",
+    "selectedColor": "#7ea898",
+    "backgroundColor": "#f7f4eb",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "识别",
+        "iconPath": "images/icon-camera.png",
+        "selectedIconPath": "images/icon-camera-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史",
+        "iconPath": "images/icon-history.png",
+        "selectedIconPath": "images/icon-history-active.png"
+      },
+      {
+        "pagePath": "pages/map/map",
+        "text": "地图",
+        "iconPath": "images/icon-map.png",
+        "selectedIconPath": "images/icon-map-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.camera": {
+      "desc": "您的位置信息将用于花卉识别"
+    },
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于标记识别地点"
+    },
+    "scope.writePhotosAlbum": {
+      "desc": "您的相册将用于选择花卉图片"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation", "chooseLocation"],
+  "networkTimeout": {
+    "request": 30000,
+    "uploadFile": 30000,
+    "downloadFile": 30000,
+    "connectSocket": 10000
+  },
+  "style": "v2"
+}

@@ -1,0 +1,313 @@
+/**app.wxss**/
+/* ==================== 全局CSS变量 ==================== */
+page {
+  /* 主题色 - 鼠尾草绿系列 */
+  --primary-green: #7ea898;
+  --primary-light: #9bc4b5;
+  --primary-dark: #6a9185;
+
+  /* 背景色 - 米白色系列 */
+  --background-cream: #f7f4eb;
+  --background-white: #ffffff;
+  --background-gray: #eef2ef;
+
+  /* 点缀色 - 珊瑚粉 */
+  --accent-coral: #ee9ca7;
+  --accent-coral-light: #f5b8c0;
+
+  /* 文本色 */
+  --text-dark: #333333;
+  --text-gray: #666666;
+  --text-light: #999999;
+  --text-white: #ffffff;
+
+  /* 功能色 */
+  --success: #7ea898;
+  --warning: #f5a623;
+  --danger: #ff6b6b;
+
+  /* 阴影 */
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 8rpx 32rpx rgba(0, 0, 0, 0.16);
+
+  /* 圆角 */
+  --radius-sm: 8rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+  --radius-xl: 32rpx;
+
+  /* 间距 */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 16rpx;
+  --spacing-md: 24rpx;
+  --spacing-lg: 32rpx;
+  --spacing-xl: 40rpx;
+
+  background-color: var(--background-cream);
+  font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+/* ==================== 毛玻璃效果 ==================== */
+.glass {
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+}
+
+/* 强烈毛玻璃效果 */
+.glass-strong {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(30rpx);
+  -webkit-backdrop-filter: blur(30rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.6);
+}
+
+/* 浅色毛玻璃效果 */
+.glass-light {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15rpx);
+  -webkit-backdrop-filter: blur(15rpx);
+}
+
+/* 彩色毛玻璃效果 */
+.glass-accent {
+  background: linear-gradient(135deg, rgba(126, 168, 152, 0.7), rgba(155, 196, 181, 0.7));
+  backdrop-filter: blur(20rpx);
+  -webkit-backdrop-filter: blur(20rpx);
+  border: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== 呼吸动画 ==================== */
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30rpx);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ==================== 脉冲动画 ==================== */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(126, 168, 152, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 15rpx rgba(126, 168, 152, 0);
+  }
+}
+
+/* ==================== 淡入淡出 ==================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ==================== 缩放动画 ==================== */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ==================== 通用样式 ==================== */
+.container {
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 按钮样式 */
+button {
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+button::after {
+  border: none;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* 主按钮 */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-light));
+  color: var(--text-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* 次要按钮 */
+.btn-secondary {
+  background-color: var(--background-white);
+  color: var(--primary-green);
+  border: 2rpx solid var(--primary-green);
+  border-radius: var(--radius-lg);
+}
+
+/* ==================== 文本样式 ==================== */
+.text-primary {
+  color: var(--primary-green);
+}
+
+.text-secondary {
+  color: var(--text-gray);
+}
+
+.text-muted {
+  color: var(--text-light);
+}
+
+.text-white {
+  color: var(--text-white);
+}
+
+/* 衬线体 - 用于花卉名称 */
+.text-serif {
+  font-family: 'PingFang SC', 'Songti SC', serif;
+  font-weight: 500;
+}
+
+/* ==================== 间距工具类 ==================== */
+.mt-xs { margin-top: var(--spacing-xs); }
+.mt-sm { margin-top: var(--spacing-sm); }
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+.mt-xl { margin-top: var(--spacing-xl); }
+
+.mb-xs { margin-bottom: var(--spacing-xs); }
+.mb-sm { margin-bottom: var(--spacing-sm); }
+.mb-md { margin-bottom: var(--spacing-md); }
+.mb-lg { margin-bottom: var(--spacing-lg); }
+.mb-xl { margin-bottom: var(--spacing-xl); }
+
+.p-xs { padding: var(--spacing-xs); }
+.p-sm { padding: var(--spacing-sm); }
+.p-md { padding: var(--spacing-md); }
+.p-lg { padding: var(--spacing-lg); }
+.p-xl { padding: var(--spacing-xl); }
+
+/* ==================== 卡片样式 ==================== */
+.card {
+  background-color: var(--background-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-lg {
+  background-color: var(--background-white);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+/* ==================== 标签样式 ==================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 16rpx;
+  border-radius: var(--radius-sm);
+  font-size: 22rpx;
+  font-weight: 500;
+}
+
+.tag-success {
+  background-color: rgba(126, 168, 152, 0.15);
+  color: var(--primary-green);
+}
+
+.tag-accent {
+  background-color: rgba(238, 156, 167, 0.15);
+  color: var(--accent-coral);
+}
+
+/* ==================== 渐变背景 ==================== */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-light));
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, var(--accent-coral), var(--accent-coral-light));
+}
+
+/* ==================== 弹性布局 ==================== */
+.flex { display: flex; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-column { display: flex; flex-direction: column; }

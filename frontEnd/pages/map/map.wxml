@@ -1,0 +1,138 @@
+<!--pages/map/map.wxml-->
+<view class="page-container">
+  <!-- 加载中 -->
+  <view class="loading-overlay" wx:if="{{loading}}">
+    <view class="loading-card glass">
+      <view class="spinner"></view>
+      <text class="loading-text">加载地图中...</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!loading && markers.length === 0}}">
+    <text class="empty-icon">🗺️</text>
+    <text class="empty-text">暂无足迹</text>
+    <text class="empty-hint">识别并保存花卉后，地图上将展示你的花卉足迹</text>
+    <button class="start-btn" bindtap="goToRecognize">开始识别</button>
+  </view>
+
+  <!-- 全屏地图 -->
+  <map
+    id="flowerMap"
+    class="full-map"
+    latitude="{{latitude}}"
+    longitude="{{longitude}}"
+    scale="{{scale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    show-location
+    show-location-orientation
+    bindmarkertap="onMarkerTap"
+    bindregionchange="onRegionChange"
+    enable-overlooking="2"
+    enable-3D="true"
+    enable-satellite="{{enableSatellite}}"
+    subkey="{{mapKey}}"
+    wx:if="{{!loading}}">
+
+    <!-- 自定义圆形标记 -->
+    <cover-view slot="callout">
+      <cover-view
+        class="marker-circle"
+        wx:for="{{markers}}"
+        wx:key="id"
+        marker-id="{{item.id}}">
+        <cover-image class="marker-image" src="{{item.imageUrl}}" />
+      </cover-view>
+    </cover-view>
+
+    <!-- 右上角控制按钮 -->
+    <cover-view class="map-controls glass">
+      <cover-view class="control-btn" bindtap="centerMap">
+        <cover-image class="control-icon" src="/images/icon-location-center.png"></cover-image>
+      </cover-view>
+      <cover-view class="control-btn" bindtap="toggleLayer">
+        <cover-image class="control-icon" src="/images/icon-layer.png"></cover-image>
+      </cover-view>
+    </cover-view>
+
+    <!-- 顶部统计栏 -->
+    <cover-view class="stats-bar glass" wx:if="{{stats.flowerTypes > 0}}">
+      <cover-view class="stat-item">
+        <cover-text class="stat-number">{{stats.flowerTypes}}</cover-text>
+        <cover-text class="stat-label">花卉</cover-text>
+      </cover-view>
+      <cover-view class="stat-divider"></cover-view>
+      <cover-view class="stat-item">
+        <cover-text class="stat-number">{{stats.cities}}</cover-text>
+        <cover-text class="stat-label">城市</cover-text>
+      </cover-view>
+    </cover-view>
+
+    <!-- 标记详情弹窗 -->
+    <view class="marker-popup {{showPopup ? 'show' : ''}}" wx:if="{{selectedMarker}}">
+      <view class="popup-card glass">
+        <view class="popup-close" bindtap="closePopup">
+          <text class="close-icon">✕</text>
+        </view>
+
+        <!-- 大图显示 -->
+        <image class="popup-image" mode="aspectFill" src="{{selectedMarker.imageUrl}}" />
+
+        <!-- 详细信息 -->
+        <view class="popup-info">
+          <!-- 花卉名称 -->
+          <text class="popup-name text-serif">{{selectedMarker.name}}</text>
+
+          <!-- 科属信息 -->
+          <view class="popup-family" wx:if="{{selectedMarker.family || selectedMarker.genus}}">
+            <text class="family-label">科属：</text>
+            <text class="family-value">{{selectedMarker.family}}</text>
+            <text class="family-divider" wx:if="{{selectedMarker.family && selectedMarker.genus}}"> · </text>
+            <text class="family-value">{{selectedMarker.genus}}</text>
+          </view>
+
+          <!-- 识别时间 -->
+          <text class="popup-time">🕒 {{selectedMarker.time}}</text>
+        </view>
+      </view>
+    </view>
+  </map>
+
+  <!-- 底部抽屉 - 时间轴 -->
+  <view class="drawer {{showDrawer ? 'show' : ''}}" wx:if="{{markers.length > 0}}">
+    <!-- 抽屉把手 -->
+    <view class="drawer-handle" bindtap="toggleDrawer">
+      <view class="handle-bar"></view>
+    </view>
+
+    <!-- 时间轴内容 -->
+    <scroll-view class="drawer-content" scroll-y>
+      <view class="timeline">
+        <view
+          class="timeline-item"
+          wx:for="{{timelineData}}"
+          wx:key="id"
+          bindtap="onTimelineTap"
+          data-marker="{{item}}">
+          <view class="timeline-date">
+            <text class="date-text">{{item.date}}</text>
+          </view>
+          <view class="timeline-card">
+            <image class="card-thumb" mode="aspectFill" src="{{item.imageUrl}}" />
+            <view class="card-info">
+              <text class="flower-name text-serif">{{item.name}}</text>
+              <text class="family-text" wx:if="{{item.family || item.genus}}">{{item.family}} {{item.genus}}</text>
+              <text class="time-text">{{item.time}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部提示 -->
+    <view class="drawer-tip" wx:if="{{!showDrawer}}">
+      <text class="tip-text">↑ 上滑查看时间轴</text>
+    </view>
+  </view>
+</view>

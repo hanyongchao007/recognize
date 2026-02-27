@@ -1,0 +1,446 @@
+/* pages/map/map.wxss */
+
+/* ==================== 页面容器 ==================== */
+.page-container {
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ==================== 加载遮罩 ==================== */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.loading-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 80rpx;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(126, 168, 152, 0.2);
+  border-top-color: var(--primary-green);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 30rpx;
+  font-size: 28rpx;
+  color: var(--text-dark);
+}
+
+/* ==================== 全屏地图 ==================== */
+.full-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== 圆形标记 ==================== */
+.marker-circle {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+}
+
+.marker-image {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 4rpx solid #ffffff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.3);
+  background-color: #f5f5f5;
+}
+
+.marker-name {
+  margin-top: 8rpx;
+  padding: 8rpx 16rpx;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  color: #333;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+  max-width: 200rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==================== 地图控制按钮 ==================== */
+.map-controls {
+  position: absolute;
+  right: 30rpx;
+  top: 200rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding: 12rpx;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.control-btn {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.control-btn:active {
+  transform: scale(0.9);
+}
+
+.control-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+/* ==================== 顶部统计栏 ==================== */
+.stats-bar {
+  position: absolute;
+  top: 30rpx;
+  left: 30rpx;
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 16rpx 28rpx;
+  border-radius: 50rpx;
+  box-shadow: var(--shadow-md);
+  z-index: 10;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--primary-green);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 20rpx;
+  color: var(--text-gray);
+  margin-top: 4rpx;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 40rpx;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== 空状态 ==================== */
+.empty-state {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  background-color: var(--background-cream);
+}
+
+.empty-icon {
+  font-size: 160rpx;
+  margin-bottom: 40rpx;
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: 36rpx;
+  color: var(--text-gray);
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.empty-hint {
+  font-size: 26rpx;
+  color: var(--text-light);
+  margin-bottom: 60rpx;
+  text-align: center;
+  max-width: 400rpx;
+}
+
+.start-btn {
+  background: linear-gradient(135deg, var(--primary-green), var(--primary-light));
+  color: var(--text-white);
+  border-radius: 50rpx;
+  padding: 24rpx 60rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(126, 168, 152, 0.4);
+}
+
+.start-btn::after {
+  border: none;
+}
+
+/* ==================== 底部抽屉 ==================== */
+.drawer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--background-cream);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.15);
+  transform: translateY(calc(100% - 120rpx));
+  transition: transform 0.3s ease;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer.show {
+  transform: translateY(0);
+}
+
+/* 抽屉把手 */
+.drawer-handle {
+  display: flex;
+  justify-content: center;
+  padding: 20rpx 0;
+  background-color: var(--background-white);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  flex-shrink: 0;
+}
+
+.handle-bar {
+  width: 80rpx;
+  height: 8rpx;
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 4rpx;
+}
+
+/* 抽屉内容 */
+.drawer-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-md);
+}
+
+/* 时间轴 */
+.timeline {
+  padding-bottom: 40rpx;
+}
+
+.timeline-item {
+  margin-bottom: var(--spacing-lg);
+}
+
+.timeline-date {
+  margin-bottom: var(--spacing-sm);
+  padding-left: 20rpx;
+}
+
+.date-text {
+  font-size: 26rpx;
+  color: var(--text-gray);
+  font-weight: 500;
+}
+
+.timeline-card {
+  display: flex;
+  background-color: var(--background-white);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.timeline-card:active {
+  transform: scale(0.98);
+}
+
+.card-thumb {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.card-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.flower-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8rpx;
+}
+
+.family-text {
+  font-size: 24rpx;
+  color: var(--primary-green);
+  margin-bottom: 12rpx;
+}
+
+.time-text {
+  font-size: 22rpx;
+  color: var(--text-gray);
+}
+
+/* 底部提示 */
+.drawer-tip {
+  position: absolute;
+  bottom: 40rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.tip-text {
+  font-size: 24rpx;
+  color: var(--text-light);
+  animation: bounce 1.5s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10rpx); }
+}
+
+/* ==================== 标记详情弹窗 ==================== */
+.marker-popup {
+  position: absolute;
+  bottom: 120rpx;
+  left: 50%;
+  transform: translateX(-50%) scale(0.8);
+  opacity: 0;
+  width: 80%;
+  max-width: 500rpx;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.marker-popup.show {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.popup-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.popup-close {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  width: 44rpx;
+  height: 44rpx;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-icon {
+  color: white;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.popup-image {
+  width: 100%;
+  height: 300rpx;
+  border-radius: 50%;
+  margin-bottom: var(--spacing-md);
+  object-fit: cover;
+}
+
+.popup-info {
+  margin-bottom: var(--spacing-md);
+}
+
+.popup-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 16rpx;
+}
+
+.popup-family {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+  padding: 12rpx 20rpx;
+  background-color: rgba(126, 168, 152, 0.1);
+  border-radius: var(--radius-md);
+}
+
+.family-label {
+  font-size: 24rpx;
+  color: var(--text-gray);
+  margin-right: 8rpx;
+}
+
+.family-value {
+  font-size: 24rpx;
+  color: var(--primary-green);
+  font-weight: 500;
+}
+
+.family-divider {
+  font-size: 24rpx;
+  color: var(--text-gray);
+  margin: 0 8rpx;
+}
+
+.popup-time {
+  display: block;
+  font-size: 26rpx;
+  color: var(--text-gray);
+}

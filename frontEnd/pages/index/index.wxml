@@ -1,0 +1,84 @@
+<!--pages/index/index.wxml-->
+<view class="page-container">
+  <!-- 顶部状态栏（相机外部，使用普通view） -->
+  <view class="status-bar-wrapper">
+    <view class="status-bar" bindtap="chooseLocation">
+      <view class="status-left">
+        <image class="status-icon" src="/images/icon-location.png" mode="aspectFit"></image>
+      </view>
+      <view class="status-center">
+        <text class="address-text">{{locationAddress || '地址加载中...'}}</text>
+        <text class="location-arrow">></text>
+      </view>
+      <view class="status-right">
+        <text class="status-text">{{isOffline ? '离线' : '在线'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 全屏相机取景器 -->
+  <view class="camera-section">
+    <!-- 相机预览 -->
+    <camera
+      class="camera-preview"
+      device-position="{{cameraPosition}}"
+      flash="{{flash}}"
+      bindstop="onCameraStop"
+      wx:if="{{!isAlbumMode}}">
+
+      <!-- 呼吸动效对焦框 -->
+      <cover-view class="focus-frame-wrapper">
+        <cover-view class="focus-frame breathing">
+          <cover-view class="corner top-left"></cover-view>
+          <cover-view class="corner top-right"></cover-view>
+          <cover-view class="corner bottom-left"></cover-view>
+          <cover-view class="corner bottom-right"></cover-view>
+        </cover-view>
+        <cover-view class="focus-hint">将花卉置于框内</cover-view>
+      </cover-view>
+    </camera>
+
+    <!-- 相册模式显示 -->
+    <view class="album-preview" wx:if="{{isAlbumMode && imagePath}}">
+      <image class="album-image" mode="aspectFit" src="{{imagePath}}" />
+    </view>
+
+    <!-- 空状态提示 -->
+    <view class="empty-camera" wx:if="{{isAlbumMode && !imagePath}}">
+      <text class="empty-icon">📷</text>
+      <text class="empty-text">请选择花卉图片</text>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 - 毛玻璃效果 -->
+  <view class="bottom-bar glass">
+    <!-- 左侧相册按钮 -->
+    <view class="side-button" bindtap="chooseFromAlbum">
+      <image class="button-icon" src="/images/icon-album.png" mode="aspectFit"></image>
+      <text class="button-label">相册</text>
+    </view>
+
+    <!-- 中间拍照按钮 -->
+    <view class="capture-button-wrapper">
+      <view class="ripple-effect" wx:if="{{isRippling}}"></view>
+      <view class="capture-button" bindtap="takePhoto">
+        <view class="capture-inner"></view>
+      </view>
+    </view>
+
+    <!-- 右侧闪光灯切换 -->
+    <view class="side-button flash-{{flash}}" bindtap="toggleFlash">
+      <image class="button-icon flash-icon" src="/images/icon-flash-off.png" mode="aspectFit"></image>
+      <text class="button-label">闪光灯</text>
+    </view>
+  </view>
+
+  <!-- 识别中遮罩 -->
+  <view class="loading-overlay" wx:if="{{isRecognizing}}">
+    <view class="loading-card glass">
+      <view class="spinner"></view>
+      <text class="loading-text">AI正在识别...</text>
+      <text class="loading-hint">分析花朵特征中</text>
+    </view>
+  </view>
+</view>

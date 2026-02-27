@@ -1,0 +1,105 @@
+<!--pages/history/history.wxml-->
+<view class="page-container">
+  <!-- 搜索栏 -->
+  <view class="search-section">
+    <view class="search-bar glass">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索花卉名称"
+        value="{{keyword}}"
+        bindinput="handleSearch"
+        confirm-type="search" />
+      <text class="clear-icon" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
+    </view>
+    <!-- 清理缓存按钮 -->
+    <view class="clear-cache-btn" bindtap="clearCache">
+      <text class="clear-cache-icon">🗑️</text>
+      <text class="clear-cache-text">清理缓存</text>
+    </view>
+  </view>
+
+  <!-- 时间轴列表 -->
+  <scroll-view class="timeline-container" scroll-y wx:if="{{groupedHistory.length > 0}}">
+    <view
+      class="timeline-group"
+      wx:for="{{groupedHistory}}"
+      wx:key="date"
+      wx:for-item="group">
+      <!-- 日期标题 -->
+      <view class="timeline-date">
+        <view class="date-dot"></view>
+        <text class="date-text">{{group.date}}</text>
+        <view class="date-line"></view>
+      </view>
+
+      <!-- 时间线卡片列表 -->
+      <view class="timeline-cards">
+        <view
+          class="timeline-card"
+          wx:for="{{group.items}}"
+          wx:for-item="item"
+          wx:for-index="itemIndex"
+          wx:key="id"
+          bindtap="viewDetail"
+          data-item="{{item}}">
+          <!-- 时间点 -->
+          <view class="time-point">
+            <view class="time-line {{itemIndex < group.items.length - 1 ? '' : 'last'}}"></view>
+            <view class="time-dot"></view>
+          </view>
+
+          <!-- 卡片内容 -->
+          <view class="card-content">
+            <image
+              class="card-image"
+              mode="aspectFill"
+              src="{{item.image_url}}"
+              wx:if="{{item.image_url}}" />
+            <view class="card-info" style="{{item.image_url ? '' : 'width: 100%;'}}">
+              <view class="card-header">
+                <text class="flower-name text-serif">{{item.name}}</text>
+              </view>
+              <text class="flower-family" wx:if="{{item.family}}">{{item.family}}</text>
+              <view class="card-meta">
+                <text class="meta-time">{{item.time}}</text>
+                <view class="confidence-badge">
+                  <text class="confidence-text">{{item.confidence_percent}}%</text>
+                </view>
+              </view>
+              <view class="card-location" wx:if="{{item.location}}">
+                <text class="location-icon">📍</text>
+                <text class="location-text">{{item.location}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading-more" wx:if="{{loading}}">
+      <view class="spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 无更多数据 -->
+    <view class="no-more" wx:if="{{!hasMore && groupedHistory.length > 0}}">
+      <text class="no-more-text">— 已加载全部记录 —</text>
+    </view>
+  </scroll-view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{groupedHistory.length === 0 && !loading}}">
+    <text class="empty-icon">🌸</text>
+    <text class="empty-text">暂无识别记录</text>
+    <text class="empty-hint">去识别你的第一朵花吧</text>
+  </view>
+
+  <!-- 浮动统计 -->
+  <view class="stats-float glass" wx:if="{{totalCount > 0}}">
+    <text class="stats-icon">📊</text>
+    <text class="stats-text">已识别 {{totalCount}} 次</text>
+  </view>
+</view>
+

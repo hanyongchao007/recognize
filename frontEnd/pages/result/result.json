@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "识别结果",
+  "enablePullDownRefresh": false,
+  "usingComponents": {
+    "result-popup": "/components/result-popup/result-popup"
+  }
+}
